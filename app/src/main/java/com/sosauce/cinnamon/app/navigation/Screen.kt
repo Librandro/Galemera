@@ -11,6 +11,12 @@ sealed class Screen : NavKey {
     data object Test : Screen()
 
     @Serializable
+    data object Camera : Screen()
+
+    @Serializable
+    data object Gallery : Screen()
+
+    @Serializable
     data object Conversations : Screen()
 
     @Serializable
