@@ -32,6 +32,8 @@ import com.sosauce.cinnamon.core.datastore.rememberInitialScreenBlocking
 import com.sosauce.cinnamon.core.ui.ChatColor
 import com.sosauce.cinnamon.core.ui.components.dialogs.SimPickerDialog
 import com.sosauce.cinnamon.core.ui.navBackTransition
+import com.sosauce.cinnamon.features.camera.presentation.CameraScreen
+import com.sosauce.cinnamon.features.gallery.presentation.GalleryScreen
 import com.sosauce.cinnamon.core.ui.navForwardTransition
 import com.sosauce.cinnamon.core.utils.LocalScreen
 import com.sosauce.cinnamon.core.utils.createDefaultDialerIntent
@@ -121,6 +123,14 @@ fun Nav(
                 predictivePopTransitionSpec = { navBackTransition() },
                 popTransitionSpec = { navBackTransition() },
                 entryProvider = entryProvider {
+
+                    entry<Screen.Camera> {
+                        CameraScreen()
+                    }
+
+                    entry<Screen.Gallery> {
+                        GalleryScreen()
+                    }
 
                     entry<Screen.Contacts> {
                         val viewModel = koinViewModel<ContactsViewModel>()
