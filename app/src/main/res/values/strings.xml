@@ -62,6 +62,7 @@
     <string name="blur_intensity">Blur intensity</string>
     <string name="camera">Camera</string>
     <string name="gallery">Gallery</string>
+    <string name="library">Library</string>
     <string name="look_and_feel">Look &amp; feel</string>
     <string name="look_and_feel_desc">Your friends, your style, right ?</string>
     <string name="system">System</string>

@@ -49,18 +49,18 @@ fun ScreenSelection(
     val motion = MaterialTheme.motionScheme
     val screens = listOf(
         ScreenCategory(
-            screen = Screen.Conversations,
-            name = R.string.messages,
-            onClick = { onNavigate(Screen.Conversations) },
-            unselectedIcon = R.drawable.message_rounded,
-            selectedIcon = R.drawable.messages_filled
+            screen = Screen.Gallery,
+            name = R.string.gallery,
+            onClick = { onNavigate(Screen.Gallery) },
+            unselectedIcon = R.drawable.add_photo,
+            selectedIcon = R.drawable.add_photo
         ),
         ScreenCategory(
-            screen = Screen.Contacts,
-            name = R.string.contacts,
-            onClick = { onNavigate(Screen.Contacts) },
-            unselectedIcon = R.drawable.contacts,
-            selectedIcon = R.drawable.contacts_filled
+            screen = Screen.Gallery,
+            name = R.string.library,
+            onClick = { onNavigate(Screen.Gallery) },
+            unselectedIcon = R.drawable.add_photo,
+            selectedIcon = R.drawable.add_photo
         ),
         ScreenCategory(
             screen = Screen.Calls,
