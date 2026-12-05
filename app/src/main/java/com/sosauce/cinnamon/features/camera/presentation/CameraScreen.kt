@@ -7,6 +7,7 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.sosauce.cinnamon.core.ui.components.searchbars.CuteSearchbar2
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -76,13 +78,13 @@ fun CameraScreen() {
             shadowElevation = 8.dp,
             modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp).fillMaxWidth(0.9f)
         ) {
-            Row(
-                modifier = Modifier.padding(8.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                listOf("Vidéo", "Photo", "Égoportrait").forEach { label ->
-                    Button(onClick = {}) { Text(label) }
+            Column(Modifier.padding(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    listOf("Vidéo", "Photo", "Égoportrait").forEach { label ->
+                        Button(onClick = {}) { Text(label) }
+                    }
                 }
+                CuteSearchbar2(onNavigate = {}, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
             }
         }
     }
