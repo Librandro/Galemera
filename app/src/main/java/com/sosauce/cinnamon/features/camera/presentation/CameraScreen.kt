@@ -25,21 +25,22 @@ fun CameraScreen() {
     Column(Modifier.fillMaxSize()) {
         CuteSearchbar2(onNavigate = {})
         AndroidView(
-        factory = { previewView },
-        modifier = Modifier.weight(1f)
-    ) { view ->
-        val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
-        cameraProviderFuture.addListener({
-            val cameraProvider = cameraProviderFuture.get()
-            val preview = Preview.Builder().build().also {
-                it.setSurfaceProvider(view.surfaceProvider)
-            }
-            val imageCapture = ImageCapture.Builder().build()
-            val selector = CameraSelector.DEFAULT_BACK_CAMERA
-            try {
-                cameraProvider.unbindAll()
-                cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, imageCapture)
-            } catch (_: Exception) { }
-        }, ContextCompat.getMainExecutor(context))
+            factory = { previewView },
+            modifier = Modifier.weight(1f)
+        ) { view ->
+            val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
+            cameraProviderFuture.addListener({
+                val cameraProvider = cameraProviderFuture.get()
+                val preview = Preview.Builder().build().also {
+                    it.setSurfaceProvider(view.surfaceProvider)
+                }
+                val imageCapture = ImageCapture.Builder().build()
+                val selector = CameraSelector.DEFAULT_BACK_CAMERA
+                try {
+                    cameraProvider.unbindAll()
+                    cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, imageCapture)
+                } catch (_: Exception) { }
+            }, ContextCompat.getMainExecutor(context))
+        }
     }
 }
