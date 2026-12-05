@@ -46,7 +46,7 @@ fun CameraScreen() {
         }
         CuteSearchbar2(
             onNavigate = {},
-            modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp)
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp)
         )
     }
 }
