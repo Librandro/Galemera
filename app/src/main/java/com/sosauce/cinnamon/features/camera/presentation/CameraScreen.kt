@@ -42,4 +42,4 @@ fun CameraScreen() {
             } catch (_: Exception) { }
         }, ContextCompat.getMainExecutor(context))
     }
-    }
+}
