@@ -84,7 +84,7 @@ fun CameraScreen() {
                         Button(onClick = {}) { Text(label) }
                     }
                 }
-                CuteSearchbar2(onNavigate = {}, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+                // CuteSearchbar2 replaced by switch above
             }
         }
     }
