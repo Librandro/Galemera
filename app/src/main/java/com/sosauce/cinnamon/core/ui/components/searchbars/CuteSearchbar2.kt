@@ -21,6 +21,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -80,61 +81,14 @@ fun CuteSearchbar2(
                         horizontalArrangement = Arrangement.spacedBy(2.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        TextField(
-                            state = textFieldState,
+                        Row(
                             modifier = Modifier.weight(1f),
-                            lineLimits = TextFieldLineLimits.SingleLine,
-                            shape = FloatingToolbarDefaults.ContainerShape,
-                            colors = TextFieldDefaults.colors(
-                                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                                focusedIndicatorColor = Color.Transparent,
-                                unfocusedIndicatorColor = Color.Transparent
-                            ),
-                            placeholder = {
-                                Text(
-                                    text = stringResource(R.string.search_here),
-                                    maxLines = 1
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    painter = painterResource(R.drawable.search),
-                                    contentDescription = null
-                                )
-                            },
-                            trailingIcon = {
-                                Row {
-
-                                    AnimatedContent(
-                                        targetState = textFieldState.text.isNotEmpty()
-                                    ) {
-                                        if (it) {
-                                            IconButton(
-                                                onClick = textFieldState::clearText,
-                                                shapes = IconButtonDefaults.shapes()
-                                            ) {
-                                                Icon(
-                                                    painter = painterResource(R.drawable.cancel_filled),
-                                                    contentDescription = stringResource(R.string.clear_search)
-                                                )
-                                            }
-                                        } else {
-                                            sortingMenu?.invoke()
-                                        }
-                                    }
-                                    IconButton(
-                                        onClick = { onNavigate(Screen.Settings) },
-                                        shapes = IconButtonDefaults.shapes()
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(R.drawable.settings_filled),
-                                            contentDescription = stringResource(R.string.settings)
-                                        )
-                                    }
-                                }
+                            horizontalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            listOf("Vidéo", "Photo", "Égoportrait").forEach { label ->
+                                Button(onClick = {}) { Text(label) }
                             }
-                        )
+                        }
                     }
 
                     Row(
