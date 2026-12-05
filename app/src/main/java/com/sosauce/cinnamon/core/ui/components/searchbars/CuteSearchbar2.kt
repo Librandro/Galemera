@@ -98,7 +98,7 @@ fun CuteSearchbar2(
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             var selected by remember { mutableStateOf("Photo") }
-                            listOf("Vidéo" to R.drawable.camera, "Photo" to R.drawable.add_photo, "Égoportrait" to R.drawable.camera).forEach { (label, icon) ->
+                            listOf("Vidéo" to R.drawable.camera, "Photo" to R.drawable.add_photo, "Égoportrait" to R.drawable.eye).forEach { (label, icon) ->
                                 val isSelected = selected == label
                                 val weight by animateFloatAsState(
                                     targetValue = if (isSelected) 2.2f else 1f,
