@@ -8,6 +8,7 @@ import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.padding
@@ -25,7 +26,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.sosauce.cinnamon.core.ui.components.searchbars.CuteSearchbar2
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 
 @Composable
 fun CameraScreen() {
@@ -65,9 +68,20 @@ fun CameraScreen() {
                 } catch (_: Exception) { }
             }, ContextCompat.getMainExecutor(context))
         }
-        CuteSearchbar2(
-            onNavigate = {},
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp)
-        )
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            shadowElevation = 8.dp,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp).fillMaxWidth(0.9f)
+        ) {
+            Row(
+                modifier = Modifier.padding(8.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                listOf("Vidéo", "Photo", "Égoportrait").forEach { label ->
+                    Button(onClick = {}) { Text(label) }
+                }
+            }
+        }
     }
 }
