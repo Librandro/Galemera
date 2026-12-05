@@ -26,7 +26,6 @@ import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.sosauce.cinnamon.core.ui.components.searchbars.CuteSearchbar2
-import androidx.core.content.ContextCompat
 
 @Composable
 fun CameraScreen() {
