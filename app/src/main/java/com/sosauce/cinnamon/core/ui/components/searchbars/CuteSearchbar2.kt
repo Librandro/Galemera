@@ -27,7 +27,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.TextField
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -85,10 +89,19 @@ fun CuteSearchbar2(
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceEvenly
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
+                            var selected by remember { mutableStateOf("Photo") }
                             listOf("Vidéo", "Photo", "Égoportrait").forEach { label ->
-                                Button(onClick = {}) { Text(label) }
+                                val isSelected = selected == label
+                                val weight by animateFloatAsState(
+                                    targetValue = if (isSelected) 2.2f else 1f,
+                                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
+                                )
+                                Button(
+                                    onClick = { selected = label },
+                                    modifier = Modifier.weight(weight)
+                                ) { Text(label) }
                             }
                         }
                     }
