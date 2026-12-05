@@ -72,20 +72,9 @@ fun CameraScreen() {
                 } catch (_: Exception) { }
             }, ContextCompat.getMainExecutor(context))
         }
-        Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            shadowElevation = 8.dp,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp).fillMaxWidth(0.9f)
-        ) {
-            Column(Modifier.padding(8.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    listOf("Vidéo", "Photo", "Égoportrait").forEach { label ->
-                        Button(onClick = {}) { Text(label) }
-                    }
-                }
-                // CuteSearchbar2 replaced by switch above
-            }
-        }
+        CuteSearchbar2(
+            onNavigate = {},
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp)
+        )
     }
 }
