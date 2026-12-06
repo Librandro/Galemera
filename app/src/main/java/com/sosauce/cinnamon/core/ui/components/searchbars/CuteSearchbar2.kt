@@ -56,6 +56,7 @@ fun CuteSearchbar2(
     fabRowModifier: Modifier = Modifier,
     onNavigate: (Screen) -> Unit,
     onCapture: () -> Unit = {},
+    onModeChange: (String) -> Unit = {},
 ) {
     Column(
         modifier = modifier
@@ -106,7 +107,7 @@ fun CuteSearchbar2(
                                     animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
                                 )
                                 Button(
-                                    onClick = { if (isSelected) onCapture() else selected = label },
+                                    onClick = { if (isSelected) onCapture() else { selected = label; onModeChange(label) } },
                                     modifier = Modifier.weight(weight),
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
