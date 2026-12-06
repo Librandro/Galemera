@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -51,13 +52,13 @@ fun GalleryScreen(onBack: () -> Unit = {}) {
     }
     val items = if (hasPermission) remember { loadImages(context) } else emptyList()
     Column(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-            CuteSearchbar2(onNavigate = {})
-        }
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             listOf("Vidéo", "Photo", "Égoportrait").forEach { label ->
                 Button(onClick = {}) { Text(label) }
             }
+        }
+        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.BottomCenter) {
+            CuteSearchbar2(onNavigate = {})
         }
         if (items.isEmpty()) {
             Text("Aucune photo", modifier = Modifier.padding(16.dp))
