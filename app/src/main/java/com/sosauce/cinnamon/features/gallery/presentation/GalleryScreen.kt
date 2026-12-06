@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import com.sosauce.cinnamon.core.ui.components.searchbars.CuteSearchbar2
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import coil3.compose.AsyncImage
@@ -48,6 +49,7 @@ fun GalleryScreen(onBack: () -> Unit = {}) {
     }
     val items = if (hasPermission) remember { loadImages(context) } else emptyList()
     Column(Modifier.fillMaxSize()) {
+        CuteSearchbar2(onNavigate = {})
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             listOf("Vidéo", "Photo", "Égoportrait").forEach { label ->
                 Button(onClick = {}) { Text(label) }
