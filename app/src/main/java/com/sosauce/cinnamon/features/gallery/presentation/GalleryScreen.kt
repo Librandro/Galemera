@@ -9,6 +9,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -49,7 +51,9 @@ fun GalleryScreen(onBack: () -> Unit = {}) {
     }
     val items = if (hasPermission) remember { loadImages(context) } else emptyList()
     Column(Modifier.fillMaxSize()) {
-        CuteSearchbar2(onNavigate = {})
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            CuteSearchbar2(onNavigate = {})
+        }
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             listOf("Vidéo", "Photo", "Égoportrait").forEach { label ->
                 Button(onClick = {}) { Text(label) }
