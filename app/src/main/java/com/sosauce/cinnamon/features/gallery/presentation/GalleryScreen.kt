@@ -8,13 +8,12 @@ import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -31,12 +30,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import com.sosauce.cinnamon.core.ui.components.searchbars.CuteSearchbar2
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import coil3.compose.AsyncImage
+import com.sosauce.cinnamon.core.ui.components.searchbars.CuteSearchbar2
 
-data class MediaItem(val uri: Uri)
+data class MediaItem(val uri: Uri, val folder: String)
 
 @Composable
 fun GalleryScreen(onBack: () -> Unit = {}, onNavigate: (com.sosauce.cinnamon.app.navigation.Screen) -> Unit = {}) {
@@ -63,19 +62,25 @@ fun GalleryScreen(onBack: () -> Unit = {}, onNavigate: (com.sosauce.cinnamon.app
         if (items.isEmpty()) {
             Text("Aucune photo", modifier = Modifier.padding(16.dp))
         } else {
+            val grouped = items.groupBy { it.folder }
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(100.dp),
                 modifier = Modifier.fillMaxSize().padding(8.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                items(items, key = { it.uri.toString() }) { item ->
-                    AsyncImage(
-                        model = item.uri,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.aspectRatio(1f)
-                    )
+                grouped.forEach { (folder, photos) ->
+                    item {
+                        Text(folder, modifier = Modifier.fillMaxWidth().padding(8.dp))
+                    }
+                    items(photos, key = { it.uri.toString() }) { item ->
+                        AsyncImage(
+                            model = item.uri,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.aspectRatio(1f)
+                        )
+                    }
                 }
             }
         }
@@ -85,13 +90,15 @@ fun GalleryScreen(onBack: () -> Unit = {}, onNavigate: (com.sosauce.cinnamon.app
 private fun loadImages(context: Context): List<MediaItem> {
     val result = mutableListOf<MediaItem>()
     val collection = MediaStore.Images.Media.EXTERNAL_CONTENT_URI
-    val projection = arrayOf(MediaStore.Images.Media._ID)
+    val projection = arrayOf(MediaStore.Images.Media._ID, MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
     context.contentResolver.query(collection, projection, null, null, "${MediaStore.Images.Media.DATE_ADDED} DESC")?.use { cursor ->
         val idCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
+        val bucketCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
         while (cursor.moveToNext()) {
             val id = cursor.getLong(idCol)
+            val folder = cursor.getString(bucketCol) ?: "Unknown"
             val uri = Uri.withAppendedPath(collection, id.toString())
-            result.add(MediaItem(uri))
+            result.add(MediaItem(uri, folder))
         }
     }
     return result
