@@ -132,6 +132,10 @@ fun Nav(
                         GalleryScreen(onNavigate = { backStack.add(it) })
                     }
 
+                    entry<Screen.Favorites> {
+                        com.sosauce.cinnamon.features.favorites.presentation.FavoritesScreen(onNavigate = { backStack.add(it) })
+                    }
+
                     entry<Screen.Contacts> {
                         val viewModel = koinViewModel<ContactsViewModel>()
                         val state by viewModel.state.collectAsStateWithLifecycle()

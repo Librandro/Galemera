@@ -56,9 +56,9 @@ fun ScreenSelection(
             selectedIcon = R.drawable.add_photo
         ),
         ScreenCategory(
-            screen = Screen.Gallery,
-            name = R.string.library,
-            onClick = { onNavigate(Screen.Gallery) },
+            screen = Screen.Favorites,
+            name = R.string.favorites,
+            onClick = { onNavigate(Screen.Favorites) },
             unselectedIcon = R.drawable.add_photo,
             selectedIcon = R.drawable.add_photo
         ),

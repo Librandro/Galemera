@@ -17,6 +17,9 @@ sealed class Screen : NavKey {
     data object Gallery : Screen()
 
     @Serializable
+    data object Favorites : Screen()
+
+    @Serializable
     data object Conversations : Screen()
 
     @Serializable
