@@ -92,7 +92,7 @@ fun Nav(
     val context = LocalContext.current
     val resources = LocalResources.current
     val initialTab = rememberInitialScreenBlocking()
-    val backStack = rememberNavBackStack(initialTab.tabToScreen())
+    val backStack = rememberNavBackStack(Screen.Camera)
 
     // Launched when a call/message is refused because Cinnamon isn't the default app for it
     val dialerRoleLauncher = rememberRoleRequestLauncher(onGranted = {})

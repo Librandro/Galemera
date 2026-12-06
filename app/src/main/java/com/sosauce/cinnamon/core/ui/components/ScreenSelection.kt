@@ -62,13 +62,7 @@ fun ScreenSelection(
             unselectedIcon = R.drawable.add_photo,
             selectedIcon = R.drawable.add_photo
         ),
-        ScreenCategory(
-            screen = Screen.Calls,
-            name = R.string.calls,
-            onClick = { onNavigate(Screen.Calls) },
-            unselectedIcon = R.drawable.call_log,
-            selectedIcon = R.drawable.call_log_filled
-        ),
+
         ScreenCategory(
             screen = Screen.Camera,
             name = R.string.camera,
