@@ -30,7 +30,7 @@ import com.sosauce.cinnamon.core.ui.components.searchbars.CuteSearchbar2
 import androidx.core.content.ContextCompat
 
 @Composable
-fun CameraScreen() {
+fun CameraScreen(onNavigate: (com.sosauce.cinnamon.app.navigation.Screen) -> Unit = {}) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var hasPermission by remember { mutableStateOf(
@@ -65,7 +65,7 @@ fun CameraScreen() {
             modifier = Modifier.fillMaxSize()
         )
         CuteSearchbar2(
-            onNavigate = {},
+            onNavigate = onNavigate,
             onCapture = {
                 val values = ContentValues().apply {
                     put(MediaStore.Images.Media.DISPLAY_NAME, "IMG_${System.currentTimeMillis()}.jpg")

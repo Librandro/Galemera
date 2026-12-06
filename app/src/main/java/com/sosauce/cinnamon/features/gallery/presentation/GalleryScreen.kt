@@ -39,7 +39,7 @@ import coil3.compose.AsyncImage
 data class MediaItem(val uri: Uri)
 
 @Composable
-fun GalleryScreen(onBack: () -> Unit = {}) {
+fun GalleryScreen(onBack: () -> Unit = {}, onNavigate: (com.sosauce.cinnamon.app.navigation.Screen) -> Unit = {}) {
     val context = LocalContext.current
     var hasPermission by remember { mutableStateOf(
         ContextCompat.checkSelfPermission(context, if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE) == android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -58,7 +58,7 @@ fun GalleryScreen(onBack: () -> Unit = {}) {
             }
         }
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.BottomCenter) {
-            CuteSearchbar2(onNavigate = {})
+            CuteSearchbar2(onNavigate = onNavigate)
         }
         if (items.isEmpty()) {
             Text("Aucune photo", modifier = Modifier.padding(16.dp))

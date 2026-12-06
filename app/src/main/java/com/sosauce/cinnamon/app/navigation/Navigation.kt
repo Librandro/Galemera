@@ -125,11 +125,11 @@ fun Nav(
                 entryProvider = entryProvider {
 
                     entry<Screen.Camera> {
-                        CameraScreen()
+                        CameraScreen(onNavigate = { backStack.add(it) })
                     }
 
                     entry<Screen.Gallery> {
-                        GalleryScreen()
+                        GalleryScreen(onNavigate = { backStack.add(it) })
                     }
 
                     entry<Screen.Contacts> {
