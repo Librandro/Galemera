@@ -68,9 +68,7 @@ fun CameraScreen(onNavigate: (com.sosauce.cinnamon.app.navigation.Screen) -> Uni
             factory = { previewView },
             modifier = Modifier.fillMaxSize()
         )
-        if (feedback.isNotEmpty()) {
-            Text(feedback, modifier = Modifier.align(Alignment.TopCenter).padding(top = 16.dp))
-        }
+
         CuteSearchbar2(
             onNavigate = onNavigate,
             onModeChange = { newMode ->

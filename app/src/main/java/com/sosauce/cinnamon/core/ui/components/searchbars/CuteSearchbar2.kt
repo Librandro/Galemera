@@ -118,6 +118,15 @@ fun CuteSearchbar2(
                                     if (isSelected) Text(label) else Icon(painter = painterResource(icon), contentDescription = label)
                                 }
                             }
+                            IconButton(
+                                onClick = { onNavigate(com.sosauce.cinnamon.app.navigation.Screen.Settings) },
+                                shapes = IconButtonDefaults.shapes()
+                            ) {
+                                Icon(
+                                    painter = painterResource(com.sosauce.cinnamon.R.drawable.settings_filled),
+                                    contentDescription = stringResource(com.sosauce.cinnamon.R.string.settings)
+                                )
+                            }
                         }
                     }
 
