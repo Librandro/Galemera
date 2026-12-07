@@ -68,6 +68,8 @@ fun CameraScreen(onNavigate: (Screen) -> Unit = {}) {
 
     var lensFacing by remember { mutableStateOf(CameraSelector.LENS_FACING_BACK) }
     var selected by remember { mutableStateOf("Photo") }
+    var captureScale by remember { mutableStateOf(1f) }
+    var flashAlpha by remember { mutableStateOf(0f) }
     val previewView = remember { PreviewView(context) }
     val imageCapture = remember { ImageCapture.Builder().build() }
 
@@ -80,12 +82,27 @@ fun CameraScreen(onNavigate: (Screen) -> Unit = {}) {
             cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, imageCapture)
         } catch (_: Exception) { }
     }
+    LaunchedEffect(captureScale) {
+        if (captureScale < 1f) {
+            kotlinx.coroutines.delay(120)
+            captureScale = 1f
+        }
+    }
+    LaunchedEffect(flashAlpha) {
+        if (flashAlpha > 0f) {
+            kotlinx.coroutines.delay(150)
+            flashAlpha = 0f
+        }
+    }
 
     Box(Modifier.fillMaxSize()) {
         AndroidView(
             factory = { previewView },
             modifier = Modifier.fillMaxSize()
         )
+        if (flashAlpha > 0f) {
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = flashAlpha)))
+        }
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
