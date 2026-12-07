@@ -1,25 +1,26 @@
 package com.sosauce.cinnamon.features.camera.presentation
 
 import android.Manifest
+import android.content.ContentValues
+import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.animation.SharedTransitionLayout
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -38,16 +39,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
+import com.sosauce.cinnamon.R
 import com.sosauce.cinnamon.app.navigation.Screen
 import com.sosauce.cinnamon.core.ui.components.ScreenSelection
-import com.sosauce.cinnamon.core.ui.navBackTransition
-import androidx.core.content.ContextCompat
 
 @Composable
-fun CameraScreen(onNavigate: (com.sosauce.cinnamon.app.navigation.Screen) -> Unit = {}) {
+fun CameraScreen(onNavigate: (Screen) -> Unit = {}) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var hasPermission by remember { mutableStateOf(
@@ -63,13 +65,15 @@ fun CameraScreen(onNavigate: (com.sosauce.cinnamon.app.navigation.Screen) -> Uni
         return
     }
 
+    var lensFacing by remember { mutableStateOf(CameraSelector.LENS_FACING_BACK) }
+    var mode by remember { mutableStateOf("Photo") }
     val previewView = remember { PreviewView(context) }
+    val imageCapture = remember { ImageCapture.Builder().build() }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(lensFacing) {
         val cameraProvider = ProcessCameraProvider.getInstance(context).get()
         val preview = Preview.Builder().build().also { it.setSurfaceProvider(previewView.surfaceProvider) }
-        val imageCapture = ImageCapture.Builder().build()
-        val selector = CameraSelector.DEFAULT_BACK_CAMERA
+        val selector = CameraSelector.Builder().requireLensFacing(lensFacing).build()
         try {
             cameraProvider.unbindAll()
             cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, imageCapture)
@@ -81,8 +85,6 @@ fun CameraScreen(onNavigate: (com.sosauce.cinnamon.app.navigation.Screen) -> Uni
             factory = { previewView },
             modifier = Modifier.fillMaxSize()
         )
-
-        // Cinnamon-style searchbar with switch instead of text field
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
@@ -95,11 +97,38 @@ fun CameraScreen(onNavigate: (com.sosauce.cinnamon.app.navigation.Screen) -> Uni
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest).padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    listOf("Vidéo" to com.sosauce.cinnamon.R.drawable.videocam, "Photo" to com.sosauce.cinnamon.R.drawable.add_photo, "Égoportrait" to com.sosauce.cinnamon.R.drawable.eye).forEach { (label, icon) ->
+                    listOf("Vidéo" to R.drawable.videocam, "Photo" to R.drawable.add_photo, "Égoportrait" to R.drawable.eye).forEach { (label, icon) ->
                         val isSelected = selected == label
+                        val weight by animateFloatAsState(
+                            targetValue = if (isSelected) 2.2f else 1f,
+                            animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
+                        )
                         Button(
-                            onClick = { selected = label },
-                            modifier = Modifier.weight(1f),
+                            onClick = {
+                                if (isSelected) {
+                                    // capture
+                                    if (label == "Vidéo") {
+                                        // placeholder
+                                    } else {
+                                        val values = ContentValues().apply {
+                                            put(MediaStore.Images.Media.DISPLAY_NAME, "IMG_${System.currentTimeMillis()}.jpg")
+                                            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                                        }
+                                        val output = ImageCapture.OutputFileOptions.Builder(
+                                            context.contentResolver, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values
+                                        ).build()
+                                        imageCapture.takePicture(output, ContextCompat.getMainExecutor(context), object : ImageCapture.OnImageSavedCallback {
+                                            override fun onImageSaved(outputFileResults: ImageCapture.OutputFileResults) {}
+                                            override fun onError(exception: ImageCaptureException) {}
+                                        })
+                                    }
+                                } else {
+                                    selected = label
+                                    mode = label
+                                    lensFacing = if (label == "Égoportrait") CameraSelector.LENS_FACING_FRONT else CameraSelector.LENS_FACING_BACK
+                                }
+                            },
+                            modifier = Modifier.weight(weight),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
                                 contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
@@ -107,15 +136,15 @@ fun CameraScreen(onNavigate: (com.sosauce.cinnamon.app.navigation.Screen) -> Uni
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             if (isSelected) Text(label) else androidx.compose.material3.Icon(
-                                painter = androidx.compose.ui.res.painterResource(icon),
+                                painter = painterResource(icon),
                                 contentDescription = label,
                                 modifier = Modifier.size(24.dp)
                             )
                         }
                     }
                 }
-                androidx.compose.animation.SharedTransitionLayout(modifier = Modifier.fillMaxWidth()) {
-                    com.sosauce.cinnamon.core.ui.components.ScreenSelection(
+                SharedTransitionLayout(modifier = Modifier.fillMaxWidth()) {
+                    ScreenSelection(
                         onNavigate = onNavigate,
                         dismiss = {}
                     )
