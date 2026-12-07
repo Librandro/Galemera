@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,21 +21,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -55,8 +46,6 @@ fun CuteSearchbar2(
     barModifier: Modifier = Modifier,
     fabRowModifier: Modifier = Modifier,
     onNavigate: (Screen) -> Unit,
-    onCapture: () -> Unit = {},
-    onModeChange: (String) -> Unit = {},
 ) {
     Column(
         modifier = modifier
@@ -91,34 +80,61 @@ fun CuteSearchbar2(
                         horizontalArrangement = Arrangement.spacedBy(2.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-                                .padding(4.dp),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            var selected by remember { mutableStateOf("Photo") }
-                            listOf("Vidéo" to R.drawable.videocam, "Photo" to R.drawable.add_photo, "Égoportrait" to R.drawable.eye).forEach { (label, icon) ->
-                                val isSelected = selected == label
-                                val weight by animateFloatAsState(
-                                    targetValue = if (isSelected) 2.2f else 1f,
-                                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
+                        TextField(
+                            state = textFieldState,
+                            modifier = Modifier.weight(1f),
+                            lineLimits = TextFieldLineLimits.SingleLine,
+                            shape = FloatingToolbarDefaults.ContainerShape,
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent
+                            ),
+                            placeholder = {
+                                Text(
+                                    text = stringResource(R.string.search_here),
+                                    maxLines = 1
                                 )
-                                Button(
-                                    onClick = { if (isSelected) onCapture() else { selected = label; onModeChange(label) } },
-                                    modifier = Modifier.weight(weight),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                        contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                                    ),
-                                    shape = RoundedCornerShape(12.dp)
-                                ) {
-                                    if (isSelected) Text(label) else Icon(painter = painterResource(icon), contentDescription = label)
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    painter = painterResource(R.drawable.search),
+                                    contentDescription = null
+                                )
+                            },
+                            trailingIcon = {
+                                Row {
+
+                                    AnimatedContent(
+                                        targetState = textFieldState.text.isNotEmpty()
+                                    ) {
+                                        if (it) {
+                                            IconButton(
+                                                onClick = textFieldState::clearText,
+                                                shapes = IconButtonDefaults.shapes()
+                                            ) {
+                                                Icon(
+                                                    painter = painterResource(R.drawable.cancel_filled),
+                                                    contentDescription = stringResource(R.string.clear_search)
+                                                )
+                                            }
+                                        } else {
+                                            sortingMenu?.invoke()
+                                        }
+                                    }
+                                    IconButton(
+                                        onClick = { onNavigate(Screen.Settings) },
+                                        shapes = IconButtonDefaults.shapes()
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.settings_filled),
+                                            contentDescription = stringResource(R.string.settings)
+                                        )
+                                    }
                                 }
                             }
-                        }
+                        )
                     }
 
                     Row(
