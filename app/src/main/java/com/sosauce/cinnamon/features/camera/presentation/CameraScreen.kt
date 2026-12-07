@@ -113,7 +113,7 @@ fun CameraScreen() {
                         }
                     }
                 }
-                androidx.compose.material3.SharedTransitionLayout(modifier = Modifier.fillMaxWidth()) {
+                androidx.compose.animation.SharedTransitionLayout(modifier = Modifier.fillMaxWidth()) {
                     com.sosauce.cinnamon.core.ui.components.ScreenSelection(
                         onNavigate = {},
                         dismiss = {}
