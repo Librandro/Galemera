@@ -47,7 +47,7 @@ fun GalleryScreen(onBack: () -> Unit = {}, onNavigate: (com.sosauce.cinnamon.app
             launcher.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE)
         }
     }
-    val items = if (hasPermission) remember { loadImages(context) } else emptyList()
+    val items = if (hasPermission) remember(hasPermission) { loadImages(context) } else emptyList()
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
             if (items.isEmpty()) {
