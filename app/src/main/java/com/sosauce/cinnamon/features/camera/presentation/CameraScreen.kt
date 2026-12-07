@@ -69,8 +69,24 @@ fun CameraScreen(onNavigate: (Screen) -> Unit = {}) {
 
     var lensFacing by remember { mutableStateOf(CameraSelector.LENS_FACING_BACK) }
     var mode by remember { mutableStateOf("Photo") }
+    var selected by remember { mutableStateOf("Photo") }
+    var captureScale by remember { mutableStateOf(1f) }
+    var flashAlpha by remember { mutableStateOf(0f) }
     val previewView = remember { PreviewView(context) }
     val imageCapture = remember { ImageCapture.Builder().build() }
+
+    LaunchedEffect(captureScale) {
+        if (captureScale < 1f) {
+            kotlinx.coroutines.delay(120)
+            captureScale = 1f
+        }
+    }
+    LaunchedEffect(flashAlpha) {
+        if (flashAlpha > 0f) {
+            kotlinx.coroutines.delay(150)
+            flashAlpha = 0f
+        }
+    }
 
     LaunchedEffect(lensFacing) {
         val cameraProvider = ProcessCameraProvider.getInstance(context).get()
@@ -87,6 +103,9 @@ fun CameraScreen(onNavigate: (Screen) -> Unit = {}) {
             factory = { previewView },
             modifier = Modifier.fillMaxSize()
         )
+        if (flashAlpha > 0f) {
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = flashAlpha)))
+        }
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
@@ -108,7 +127,8 @@ fun CameraScreen(onNavigate: (Screen) -> Unit = {}) {
                         Button(
                             onClick = {
                                 if (isSelected) {
-                                    // capture
+                                    captureScale = 0.85f
+                                    flashAlpha = 1f
                                     if (label == "Vidéo") {
                                         // placeholder
                                     } else {
@@ -130,7 +150,7 @@ fun CameraScreen(onNavigate: (Screen) -> Unit = {}) {
                                     lensFacing = if (label == "Égoportrait") CameraSelector.LENS_FACING_FRONT else CameraSelector.LENS_FACING_BACK
                                 }
                             },
-                            modifier = Modifier.weight(weight),
+                            modifier = Modifier.weight(1f).scale(captureScale),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
                                 contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
