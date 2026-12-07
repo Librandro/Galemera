@@ -1,6 +1,6 @@
-<p align=center><image src="https://i.ibb.co/JwshXQrr/cinnamon-logo.png" height="200" style="border-radius: 50%;" /></p>
-<h1 align="center">Cinnamon</h1>
-<p align="center">Cinnamon is a 3 in 1 messages/contacts/dialer app aiming to combine communication experiences into one cohesive, beautiful and functional design!</p>
+<p align=center><image src="https://private-user-images.githubusercontent.com/362651273/724781122-00eb31c8-086a-43ca-8b0b-682c873f5c49.jpeg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTY2NTYzMjksIm5iZiI6MTc5NjY1NjAyOSwicGF0aCI6Ii8zNjI2NTEyNzMvNzI0NzgxMTIyLTAwZWIzMWM4LTA4NmEtNDNjYS04YjBiLTY4MmM4NzNmNWM0OS5qcGVnP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTIwNyUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMDdUMTUwNzA5WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9ODU4NDBhYzE3OTA0YTlmNmM1MzAwNmNjYTllNGViZjdkMTRmYTc1ODhjMzZmNTUwYzQ4ZmI0ZDBkZjNlYjA4MyZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGanBlZyJ9.e184AsJuo5EI6BBa0B_XrnR7NKulXOpoCqW46V8Rm0E" height="200" style="border-radius: 50%;" /></p>
+<h1 align="center">Galemera</h1>
+<p Galemera is a 3 in 1 messages/contacts/dialer app aiming to combine communication experiences into one cohesive, beautiful and functional design!</p>
 
  <p align="center">
  <a href="https://github.com/sosauce/Cinnamon/releases">
