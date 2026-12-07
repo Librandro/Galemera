@@ -46,7 +46,7 @@ import com.sosauce.cinnamon.core.ui.navBackTransition
 import androidx.core.content.ContextCompat
 
 @Composable
-fun CameraScreen() {
+fun CameraScreen(onNavigate: (com.sosauce.cinnamon.app.navigation.Screen) -> Unit = {}) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var hasPermission by remember { mutableStateOf(
@@ -86,7 +86,7 @@ fun CameraScreen() {
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
             shadowElevation = 8.dp,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp).fillMaxWidth(0.9f)
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp).fillMaxWidth(0.9f).navigationBarsPadding()
         ) {
             Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 var selected by remember { mutableStateOf("Photo") }
@@ -108,14 +108,14 @@ fun CameraScreen() {
                             if (isSelected) Text(label) else androidx.compose.material3.Icon(
                                 painter = androidx.compose.ui.res.painterResource(icon),
                                 contentDescription = label,
-                                modifier = Modifier.size(32.dp)
+                                modifier = Modifier.size(24.dp)
                             )
                         }
                     }
                 }
                 androidx.compose.animation.SharedTransitionLayout(modifier = Modifier.fillMaxWidth()) {
                     com.sosauce.cinnamon.core.ui.components.ScreenSelection(
-                        onNavigate = {},
+                        onNavigate = onNavigate,
                         dismiss = {}
                     )
                 }
