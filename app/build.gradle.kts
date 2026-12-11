@@ -124,8 +124,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
     // App lock
-    implementation(libs.androidx.biometric)
-    implementation(libs.androidx.biometric.compose)
 
     // Compose
     debugImplementation(libs.androidx.ui.tooling)
@@ -147,38 +145,23 @@ dependencies {
     implementation(libs.koin.androidx.startup)
 
     // Data & background work
-    ksp(libs.androidx.room.compiler)
-    implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.datastore.preferences)
-    implementation(libs.androidx.paging.compose)
-    implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.kotlinx.serialization.json)
 
     // Media
-    implementation(libs.androidx.media3.exoplayer)
-    implementation(libs.androidx.media3.ui.compose)
     implementation(libs.coil.compose)
-    implementation(libs.coil.gif)
     implementation(libs.coil.video)
 
     // Widgets
-    implementation(libs.androidx.glance.appwidget)
-    implementation(libs.androidx.glance.material3)
 
     // Telephony & contacts
-    implementation(libs.mmslib)
-    implementation(libs.ez.vcard)
 
     // UI libraries
     implementation(libs.nekobites)
-    implementation(libs.sweetselect.compose)
     implementation(libs.haze)
     implementation(libs.haze.blur)
     implementation(libs.haze.materials)
     implementation(libs.cloudy)
-    implementation(libs.colorpicker.compose)
     implementation(libs.material.kolor)
     implementation(libs.squircle.shape)
-    implementation(libs.lottie.compose)
-    implementation(libs.zoomable)
 }
