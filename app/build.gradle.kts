@@ -110,6 +110,7 @@ dependencies {
      implementation(libs.androidx.camera.lifecycle)
      implementation(libs.androidx.camera.view)
      implementation(libs.androidx.camera.video)
+     implementation(libs.mlkit.barcode.scanning)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
     // App lock
