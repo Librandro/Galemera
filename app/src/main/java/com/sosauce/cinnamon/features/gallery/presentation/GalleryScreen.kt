@@ -84,7 +84,8 @@ private fun loadImages(context: Context): List<MediaItem> {
     val result = mutableListOf<MediaItem>()
     val collection = MediaStore.Images.Media.EXTERNAL_CONTENT_URI
     val projection = arrayOf(MediaStore.Images.Media._ID, MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
-    context.contentResolver.query(collection, projection, null, null, "${MediaStore.Images.Media.DATE_ADDED} DESC")?.use { cursor ->
+    try {
+        context.contentResolver.query(collection, projection, null, null, "${MediaStore.Images.Media.DATE_ADDED} DESC")?.use { cursor ->
         val idCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
         val bucketCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
         while (cursor.moveToNext()) {
@@ -93,6 +94,9 @@ private fun loadImages(context: Context): List<MediaItem> {
             val uri = Uri.withAppendedPath(collection, id.toString())
             result.add(MediaItem(uri, folder))
         }
+        }
+    } catch (_: SecurityException) {
+        // Permission not (yet) granted: gallery stays empty instead of crashing.
     }
     return result
 }

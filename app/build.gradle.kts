@@ -44,6 +44,16 @@ android {
         }
     }
 
+    // One APK per ABI instead of one fat universal APK (was ~95 MB with both ABIs).
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("armeabi-v7a", "arm64-v8a")
+            isUniversalApk = false
+        }
+    }
+
     signingConfigs {
         create("release") {
             val keystoreFile = System.getenv("KEYSTORE_FILE")
